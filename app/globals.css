@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 54 30% 92%;
+    --card: 222 40% 9%;
+    --card-foreground: 54 30% 92%;
+    --popover: 222 40% 9%;
+    --popover-foreground: 54 30% 92%;
+    --primary: 54 56% 83%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 54 30% 92%;
+    --muted: 222 25% 16%;
+    --muted-foreground: 54 15% 65%;
+    --accent: 54 40% 75%;
+    --accent-foreground: 222 47% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 54 20% 22%;
+    --input: 222 25% 16%;
+    --ring: 54 56% 83%;
+    --radius: 0.75rem;
+    --brand: #eae6bc;
+    --brand-light: #f5f2dc;
+    --brand-dark: #c9c4a0;
+    --brand-ink: #4a4632;
+  }
+
+  .light {
+    --background: 48 33% 97%;
+    --foreground: 222 35% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 35% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 35% 12%;
+    --primary: 48 35% 42%;
+    --primary-foreground: 48 33% 98%;
+    --secondary: 48 25% 92%;
+    --secondary-foreground: 222 35% 12%;
+    --muted: 48 20% 93%;
+    --muted-foreground: 222 18% 38%;
+    --accent: 54 45% 88%;
+    --accent-foreground: 222 35% 12%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 48 18% 82%;
+    --input: 48 18% 90%;
+    --ring: 48 35% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  .light body {
+    @apply text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Surfaces — theme-aware borders & backgrounds */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-border shadow-glass;
+  }
+
+  .light .glass {
+    @apply bg-white/95 backdrop-blur-md border-border shadow-md;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-brand/40 shadow-glow;
+  }
+
+  .light .glass-card:hover {
+    @apply border-brand-dark/50 shadow-lg;
+  }
+
+  .surface-subtle {
+    @apply bg-muted/50;
+  }
+
+  .light .surface-subtle {
+    @apply bg-muted;
+  }
+
+  .surface-hover {
+    @apply hover:bg-muted/60 transition-colors;
+  }
+
+  .light .surface-hover {
+    @apply hover:bg-accent transition-colors;
+  }
+
+  .surface-divider {
+    @apply border-border;
+  }
+
+  .code-surface {
+    @apply bg-muted/80 border border-border rounded-lg;
+  }
+
+  .dark .code-surface {
+    @apply bg-black/25 border-border;
+  }
+
+  /* Brand text — readable in both modes */
+  .brand-highlight {
+    @apply text-brand;
+  }
+
+  .light .brand-highlight {
+    color: #5c5740;
+  }
+
+  .cyber-text-gradient {
+    @apply bg-gradient-to-r from-brand via-brand-light to-brand-dark bg-clip-text text-transparent;
+  }
+
+  .light .cyber-text-gradient {
+    background-image: linear-gradient(
+      90deg,
+      #4a4632 0%,
+      #6b6350 50%,
+      #5c5740 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .cyber-border-glow {
+    @apply border border-brand/40 shadow-glow;
+  }
+
+  .light .cyber-border-glow {
+    @apply border-brand-dark/40 shadow-md;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        rgba(234, 230, 188, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(234, 230, 188, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .light .grid-bg {
+    background-image: linear-gradient(
+        rgba(74, 70, 50, 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(74, 70, 50, 0.08) 1px, transparent 1px);
+  }
+
+  .light .bg-cyber-gradient {
+    background-image: radial-gradient(
+        ellipse at top,
+        rgba(234, 230, 188, 0.45) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at bottom right,
+        rgba(201, 196, 160, 0.35) 0%,
+        transparent 50%
+      );
+  }
+
+  .link-brand {
+    @apply text-muted-foreground hover:text-brand transition-colors;
+  }
+
+  .light .link-brand {
+    @apply text-muted-foreground hover:text-[#5c5740];
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
